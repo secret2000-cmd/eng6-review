@@ -183,7 +183,7 @@ window.UNITS_A = [
     { s: "I didn't mean to.", zh: "我不是故意的。" },
     { s: "I hope you won't do it again.", zh: "我希望你别再这样了。" }
   ],
-  tip: "宾格复数是 us / them：Yiming gave them some advice. I'm proud of you.（both 放在 you 后面：you both / both of you）",
+  tip: "宾格复数是 us / them：Yiming gave them some advice. I'm proud of you both. 记住：动词后面、介词后面用宾格（at him, to her, with us）。",
   phonic: "Long a（ai / ay）：rain, tail, wait, day, say, pay",
   questions: [
     { id: "u2q1", type: "choice", tag: "词汇 · look like",

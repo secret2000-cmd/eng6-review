@@ -1,5 +1,6 @@
-/* 离线缓存：首次打开后，断网也能读短文、做题、看答案 */
-const CACHE = "eng6-garden-v1";
+/* 离线缓存：首次打开后，断网也能读短文、做题、看答案
+   策略：同源资源「网络优先 + 缓存兜底」——在线时总能拿到最新版本；断网时用缓存。 */
+const CACHE = "eng6-garden-v3";
 const ASSETS = [
   "./",
   "./index.html",
@@ -34,15 +35,14 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((cached) => {
-      const network = fetch(req).then((res) => {
+    fetch(req)
+      .then((res) => {
         if (res && res.ok) {
           const copy = res.clone();
           caches.open(CACHE).then((cache) => cache.put(req, copy));
         }
         return res;
-      }).catch(() => cached || caches.match("./index.html"));
-      return cached || network;
-    })
+      })
+      .catch(() => caches.match(req, { ignoreSearch: true }).then((cached) => cached || caches.match("./index.html")))
   );
 });

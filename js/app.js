@@ -673,7 +673,7 @@
 
     if (t.closest("[data-export]")) {
       download(`六上英语答题档案-${state.result.student}-${slugDate()}.json`, JSON.stringify(exportObject(), null, 2));
-      toast("已导出到「文件 → 下载」，也可以直接在下载列表里点开");
+      toast("已开始导出；若没看到下载，请点「复制答案文本」");
       return;
     }
     if (t.closest("[data-copy]")) { copyText(); return; }
@@ -717,6 +717,9 @@
       entries.forEach((e) => dock.classList.toggle("away", e.isIntersecting));
     }, { rootMargin: "-10% 0px 0px 0px" }).observe(coverEl);
   }
+
+  // 调试/测试入口：导出结构（不影响使用）
+  window.__garden = { exportObject, exportText, state };
 
   // 离线缓存（PWA）
   if ("serviceWorker" in navigator && location.protocol !== "file:") {
