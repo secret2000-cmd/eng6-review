@@ -1,0 +1,16 @@
+{
+  "name": "六上英语 · 期末朗读小花园",
+  "short_name": "六上小花园",
+  "description": "教科版（广州）2026 新版 六年级上册英语期末复习：8 篇原创小短文 + 80 道练习，可朗读、自动评分、离线可用。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FBFDF9",
+  "theme_color": "#E3F1E6",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
